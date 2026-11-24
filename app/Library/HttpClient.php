@@ -9,11 +9,11 @@ use Exception;
 class HttpClient
 {
     protected string $gateway = "";
-    protected array $headers = [];
-    protected int $timeout = 120;
+    protected array  $headers = [];
+    protected int    $timeout = 120;
 
     protected string $effective_url = "";
-    protected int $http_code     = 0;
+    protected int    $http_code     = 0;
 
     public function setTimeout(int $timeout)
     {
