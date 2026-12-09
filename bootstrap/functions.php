@@ -18,5 +18,8 @@ function request(): Request
 // 是否开发模式
 function isDevelopment()
 {
-    
+    if (($_ENV['APP_ENV'] ?? "") === "dev") {
+        return true;
+    }
+    return false;
 }
