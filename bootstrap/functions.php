@@ -2,10 +2,7 @@
 use App\Core\Container;
 use App\Core\Http\Request;
 
-// 定义方法
-
-
-function app(string $name = "")
+function app(string $name = ""): mixed
 {
     if ($name == "") {
         return Container::instance();
@@ -13,7 +10,13 @@ function app(string $name = "")
     return Container::instance()->get($name);
 }
 
-function request()
+function request(): Request
 {
     return app(Request::class);
+}
+
+// 是否开发模式
+function isDevelopment()
+{
+    
 }
