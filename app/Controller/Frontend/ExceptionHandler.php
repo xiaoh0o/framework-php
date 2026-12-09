@@ -12,8 +12,6 @@ class ExceptionHandler
 
     public function render(Throwable $e)
     {
-        $message = $e->getMessage();
-
-        return $this->echoResult(false, $message, $e->getCode(), []);
+        return $this->echoResult(false, $e->getMessage(), $e->getCode(), []);
     }
 }
