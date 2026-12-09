@@ -84,7 +84,7 @@ class RSA
             throw new HttpException("Your private key is empty!");
         }
         $resource = openssl_pkey_get_private($this->privateKey);
-        if (! $resource) {
+        if ($resource == false) {
             throw new HttpException("The format of your private key is incorrect!");
         }
         openssl_sign($content, $sign, $resource, $this->signMethod);
@@ -104,7 +104,7 @@ class RSA
             throw new HttpException("Your public key is empty!");
         }
         $resource = openssl_pkey_get_public($this->publicKey);
-        if (! $resource) {
+        if ($resource == false) {
             throw new HttpException("The format of your public key is incorrect!");
         }
         $status = (bool)openssl_verify($content, base64_decode($sign), $resource, $this->signMethod);
