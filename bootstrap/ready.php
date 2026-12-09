@@ -4,6 +4,8 @@
 use Symfony\Component\Dotenv\Dotenv;
 
 // 加载环境变量配置
+// .env         为生产端配置
+// .env.local   为本地配置不可提交到生产端，存在该文件时会覆盖掉.env中的变量
 $dotenv = new Dotenv();
 $dotenv->loadEnv(ROOT_PATH.'/.env');
 
