@@ -5,7 +5,7 @@ use Symfony\Component\Dotenv\Dotenv;
 
 // 加载环境变量配置
 $dotenv = new Dotenv();
-$dotenv->overload(ROOT_PATH.'/.env.prod', ROOT_PATH.'/.env.dev');
+$dotenv->loadEnv(ROOT_PATH.'/.env');
 
 // 加载常量
 require(__DIR__."/defines.php");

@@ -10,6 +10,7 @@ require(ROOT_PATH. '/vendor/autoload.php');
 // 启动准备
 require(ROOT_PATH. '/bootstrap/ready.php');
 
+// 启动执行
 $app = new Container();
 $bootstrap = new Bootstrap($app);
 $bootstrap->run();
