@@ -1,3 +1,5 @@
 /composer.lock
 /vendor
 /storage
+/devconfigs
+/.env.dev
