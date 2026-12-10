@@ -32,17 +32,17 @@ class Bootstrap
         $request = $this->app->get(Request::class);
         $server = $request->server->all(); // 等效于$_SERVER
 
-        // 路由
-        $routeConfig = $this->matchRouter($server['HTTP_HOST']);
-        $router = new Router($this->app);
-        $router->setRoutes($routeConfig['routes']);
-        $router->setAllowOrigins($routeConfig['allowOrigns']);
-        $router->setServerParams($server);
-        $this->app->addShared("router", $router);
-        $this->app->addShared(Router::class, $router);
-
-        // 发送结果
+        $routeConfig = [];
         try {
+            // 匹配路由
+            $routeConfig = $this->matchRouter($server['HTTP_HOST']);
+            $router = new Router($this->app);
+            $router->setRoutes($routeConfig['routes']);
+            $router->setAllowOrigins($routeConfig['allowOrigns']);
+            $router->setServerParams($server);
+            $this->app->addShared("router", $router);
+            $this->app->addShared(Router::class, $router);
+
             $response = $router->run();
         } catch (\Throwable $e) {
             $handler = $routeConfig['exception'] ?? "";
