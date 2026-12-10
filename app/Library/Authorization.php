@@ -1,5 +1,8 @@
 <?php
-namespace App\Core;
+namespace App\Library;
+
+use App\Core\Configure;
+use App\Core\HttpException;
 
 /**
  * 签名认证
