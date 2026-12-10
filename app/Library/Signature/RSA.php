@@ -54,11 +54,9 @@ class RSA
         }
         $privateKey = str_replace("\n", "", $privateKey);
 
-        $this->privateKey = implode("\n", [
-            $useFormat[0],
-            wordwrap($privateKey, 64, "\n", true),
-            $useFormat[1]
-        ]);
+        $this->privateKey  = $useFormat[0] . PHP_EOL;
+        $this->privateKey .= wordwrap($privateKey, 64, "\n", true) . PHP_EOL;
+        $this->privateKey .= $useFormat[1];
     }
 
     // 设置公钥
