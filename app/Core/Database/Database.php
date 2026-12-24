@@ -2,7 +2,7 @@
 namespace App\Core\Database;
 
 use App\Core\Configure;
-use App\Core\HttpException;
+use App\Core\Http\Exception;
 
 /**
  * 数据库连接
@@ -44,7 +44,7 @@ class Database
                 );
             }
         } else {
-            throw new HttpException("Not found database config!");
+            throw new Exception("Not found database config!");
         }
 
         return static::$instances[$key];
@@ -90,7 +90,7 @@ class Database
      */
     public function __clone()
     {
-        throw new HttpException("单例模式，不可复制！");
+        throw new Exception("单例模式，不可复制！");
     }
 
     protected static function instanceKey(string $name)

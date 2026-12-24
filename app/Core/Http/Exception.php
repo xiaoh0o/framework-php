@@ -1,10 +1,10 @@
 <?php
-namespace App\Core;
+namespace App\Core\Http;
 
 /**
  * 异常基类
  */
-class HttpException extends \Exception
+class Exception extends \Exception
 {
     const OK = 200;
     const INVALID_ARGUMENT = 400; // 无效的请求参数
@@ -25,17 +25,8 @@ class HttpException extends \Exception
     const UNAVAILABLE = 503; // 服务不可用
     const DEADLINE_EXCEEDED = 504; // 请求超过最后期限，如果重复发生，请考虑减少请求的复杂性
 
-    protected array $data;
-
-    public function __construct(string $message, int $code = self::INTERNAL, array $data = [])
+    public function __construct(string $message, int $code = self::INTERNAL)
     {
-        $this->data = $data;
         parent::__construct($message, $code);
-    }
-
-    // 获取异常数据
-    public function getData()
-    {
-        return $this->data;
     }
 }
