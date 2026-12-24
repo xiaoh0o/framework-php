@@ -41,6 +41,6 @@ class Configure
 
             return static::$data[$name]['data'];
         }
-        throw new \Exception("Not found config file! [{$name}]");
+        throw new \Exception("Not found config file! [{$name}]", 500);
     }
 }
