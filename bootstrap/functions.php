@@ -2,7 +2,7 @@
 use App\Core\Container;
 use App\Core\Http\Request;
 
-function app(string $name = ""): mixed
+function app(string $name = ""): object
 {
     if ($name == "") {
         return Container::instance();
