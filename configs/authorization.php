@@ -7,5 +7,6 @@
 return [
     "default" => "23235754", // 默认签名 CLIENT_ID
     "values" => [
+        "23235754" => "wVlxbeNmkbCArmDOe8fnL1xgbcR9nyef"
     ]
 ];
