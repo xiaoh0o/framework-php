@@ -2,7 +2,7 @@
 namespace App\Library;
 
 use App\Core\Configure;
-use App\Core\Exception;
+use App\Core\Http\Exception;
 
 /**
  * 签名认证

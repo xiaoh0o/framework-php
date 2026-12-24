@@ -2,7 +2,7 @@
 namespace App\Library;
 
 use App\Core\Configure;
-use App\Core\HttpException;
+use App\Core\Http\Exception;
 use App\Core\Util\EmailAddress;
 use PHPMailer\PHPMailer\PHPMailer;
 
@@ -68,7 +68,7 @@ class Mailer
                 $this->to[] = $email;
             }
         } else {
-            throw new HttpException("Invalid email address!");
+            throw new Exception("Invalid email address!");
         }
     }
 
@@ -84,7 +84,7 @@ class Mailer
         if ($mailer->send()) {
             return true;
         }
-        throw new HttpException("Email send failed! ".$mailer->ErrorInfo);
+        throw new Exception("Email send failed! ".$mailer->ErrorInfo);
     }
 
     // 邮件文档格式
@@ -108,7 +108,7 @@ HTML;
             $configs = Configure::get("mailer");
             $key = $configs['default'];
             if (!isset($configs['drivers'][$key])) {
-                throw new HttpException("Mailer config error [$key]!");
+                throw new Exception("Mailer config error [$key]!");
             }
 
             $args = $configs['drivers'][$key];

@@ -1,7 +1,7 @@
 <?php
 namespace App\Library;
 
-use Exception;
+use App\Core\Http\Exception;
 
 /**
  * HTTP 请求
@@ -78,7 +78,7 @@ class HttpClient
     ) {
         $method = strtoupper($method);
         if (!in_array($method, ['POST', 'GET', 'DELETE', 'PATCH', 'PUT', 'HEAD'])) {
-            throw new Exception("Bad request method！[curl]");
+            throw new Exception("Bad request method！[curl]", Exception::METHOD_NOT_ALLOWED);
         }
 
         // 完整的请求地址
@@ -181,7 +181,7 @@ class HttpClient
                         $parameters[$key] = new \CURLFile($file, $finfo['mime'], $finfo['name']);
                     }
                 } else {
-                    throw new Exception("Invalid file! [curl]");
+                    throw new Exception("Invalid file! [curl]", Exception::NOT_FOUND);
                 }
             }
             return $parameters;

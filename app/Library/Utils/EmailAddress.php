@@ -1,7 +1,7 @@
 <?php
-namespace App\Library;
+namespace App\Library\Utils;
 
-use App\Core\HttpException;
+use App\Core\Http\Exception;
 
 /**
  * 电子邮箱类
@@ -16,7 +16,7 @@ class EmailAddress
         if (static::validate($email)) {
             $this->value = $email;
         } else {
-            throw new HttpException("无效的电子邮箱地址！", HttpException::INVALID_ARGUMENT);
+            throw new Exception("无效的电子邮箱地址！", Exception::INVALID_ARGUMENT);
         }
     }
 

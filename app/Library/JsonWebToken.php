@@ -1,7 +1,7 @@
 <?php
 namespace App\Library;
 
-use App\Core\HttpException;
+use App\Core\Http\Exception;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 
@@ -56,11 +56,11 @@ class JsonWebToken
             // 转换成数组
             $data = json_decode(json_encode($payload), true);
         } catch (\Throwable $e) {
-            throw new HttpException("Invalid token", HttpException::UNAUTHENTICATED);
+            throw new Exception("Invalid token", Exception::UNAUTHENTICATED);
         }
 
         if ($data['exp'] < time()) {
-            throw new HttpException("Token has expired", HttpException::UNAUTHENTICATED);
+            throw new Exception("Token has expired", Exception::UNAUTHENTICATED);
         }
 
         return $data;

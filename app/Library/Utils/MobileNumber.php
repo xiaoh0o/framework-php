@@ -1,7 +1,7 @@
 <?php
-namespace App\Library;
+namespace App\Library\Utils;
 
-use App\Core\HttpException;
+use App\Core\Http\Exception;
 
 /**
  * 手机号码
@@ -53,7 +53,7 @@ class MobileNumber
             $this->prefix = $result[0];
             $this->number = $result[1];
         } else {
-            throw new HttpException("无效的手机号码！", HttpException::INVALID_ARGUMENT);
+            throw new Exception("无效的手机号码！", Exception::INVALID_ARGUMENT);
         }
     }
 

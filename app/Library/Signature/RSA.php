@@ -1,7 +1,7 @@
 <?PHP
 namespace App\Library\Signature;
 
-use App\Core\HttpException;
+use App\Core\Http\Exception;
 
 /**
  * RSA 签名
@@ -30,7 +30,7 @@ class RSA
         if (in_array($signMethod, array_keys($this->signAlgos))) {
             $this->signMethod = $this->signAlgos[$signMethod];
         } else {
-            throw new HttpException("签名算法错误，先只支持[RSA, RSA2]");
+            throw new Exception("签名算法错误，先只支持[RSA, RSA2]");
         }
     }
 
@@ -79,11 +79,11 @@ class RSA
     public function sign(string $content)
     {
         if ($this->privateKey == "") {
-            throw new HttpException("Your private key is empty!");
+            throw new Exception("Your private key is empty!");
         }
         $resource = openssl_pkey_get_private($this->privateKey);
         if ($resource == false) {
-            throw new HttpException("The format of your private key is incorrect!");
+            throw new Exception("The format of your private key is incorrect!");
         }
         openssl_sign($content, $sign, $resource, $this->signMethod);
         return base64_encode($sign);
@@ -99,11 +99,11 @@ class RSA
     public function validate(string $content, string $sign)
     {
         if ($this->publicKey == "") {
-            throw new HttpException("Your public key is empty!");
+            throw new Exception("Your public key is empty!");
         }
         $resource = openssl_pkey_get_public($this->publicKey);
         if ($resource == false) {
-            throw new HttpException("The format of your public key is incorrect!");
+            throw new Exception("The format of your public key is incorrect!");
         }
         $status = (bool)openssl_verify($content, base64_decode($sign), $resource, $this->signMethod);
         return $status;
