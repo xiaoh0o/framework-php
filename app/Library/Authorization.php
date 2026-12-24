@@ -2,7 +2,7 @@
 namespace App\Library;
 
 use App\Core\Configure;
-use App\Core\HttpException;
+use App\Core\Exception;
 
 /**
  * 签名认证
@@ -88,16 +88,16 @@ class Authorization
         $config = Configure::get("authorization");
 
         if ($client_id == "") {
-            $client_id = $config['keys']['default'] ?? "";
+            $client_id = $config['default'] ?? "";
         }
 
         if (!isset($config["values"][$client_id])) {
-            throw new HttpException("Not found authorization [client_id]", HttpException::UNAUTHENTICATED);
+            throw new Exception("Not found authorization [client_id]", Exception::UNAUTHENTICATED);
         }
 
         $secret = $config["values"][$client_id] ?? "";
         if (empty($secret)) {
-            throw new HttpException("Not found authorization [client_id]", HttpException::UNAUTHENTICATED);
+            throw new Exception("Not found authorization [client_id]", Exception::UNAUTHENTICATED);
         }
 
         return new self($client_id, $secret);
