@@ -2,7 +2,7 @@
 namespace App\Controller\Frontend;
 
 use Throwable;
-use App\Core\HttpException;
+use App\Core\Http\Exception;
 use App\Core\Http\Response;
 
 trait CommonTrait
@@ -15,7 +15,7 @@ trait CommonTrait
      */
     protected function success(array $data = [], string $message = "ok")
     {
-        return $this->echoResult(true, $message, HttpException::OK, $data);
+        return $this->echoResult(true, $message, Exception::OK, $data);
     }
 
     /**
@@ -35,7 +35,7 @@ trait CommonTrait
      * @param array $data 相关数据
      * @return string
      */
-    protected function echoResult(bool $status, string $message = "", int $code = HttpException::OK, array $data = [])
+    protected function echoResult(bool $status, string $message = "", int $code = Exception::OK, array $data = [])
     {
         $result = json_encode([
             "error"   => $status ? 0 : -1,
