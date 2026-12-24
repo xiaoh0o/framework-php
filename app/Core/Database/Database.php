@@ -2,7 +2,6 @@
 namespace App\Core\Database;
 
 use App\Core\Configure;
-use App\Core\Http\Exception;
 
 /**
  * 数据库连接
@@ -44,7 +43,7 @@ class Database
                 );
             }
         } else {
-            throw new Exception("Not found database config!");
+            throw new \Exception("Not found database config!", 500);
         }
 
         return static::$instances[$key];
@@ -90,7 +89,7 @@ class Database
      */
     public function __clone()
     {
-        throw new Exception("单例模式，不可复制！");
+        throw new \Exception("单例模式，不可复制！", 500);
     }
 
     protected static function instanceKey(string $name)
