@@ -6,9 +6,9 @@ namespace App\Core\Route;
  */
 class Dispatcher
 {
-    const NOT_FOUND = 0;
-    const FOUND = 1;
-    const METHOD_NOT_ALLOWED = 2;
+    public const int NOT_FOUND = 0;
+    public const int FOUND = 1;
+    public const int METHOD_NOT_ALLOWED = 2;
 
     protected $staticRouteMap = [];
     protected $variableRouteData = [];

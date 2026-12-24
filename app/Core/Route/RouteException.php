@@ -1,9 +1,7 @@
 <?php
 namespace App\Core\Route;
 
-use App\Core\HttpException;
-
-class RouteException extends HttpException
+class RouteException extends \Exception
 {
     const ROUTE_FOUND        = 200;
     const ROUTE_NOT_FOUND    = 404;
